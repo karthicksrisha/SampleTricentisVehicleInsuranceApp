@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Quote Wizard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f3f3f3;
+    margin: 0;
+    padding: 20px;
+    color: #555;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.steps {
+    display: flex;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    margin-bottom: 20px;
+}
+
+.step {
+    flex: 1;
+    padding: 18px;
+    text-align: center;
+    font-size: 20px;
+    color: #777;
+}
+
+.step.active {
+    font-weight: bold;
+    color: #333;
+}
+
+.step-number {
+    color: #d93025;
+    font-size: 42px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.form-panel {
+    background: #fafafa;
+    border: 1px solid #cfcfcf;
+    padding: 40px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 180px 300px 30px;
+    row-gap: 14px;
+    align-items: center;
+}
+
+label {
+    font-size: 16px;
+}
+
+input,
+select {
+    height: 42px;
+    border: 1px solid #bfbfbf;
+    padding: 0 10px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.required {
+    color: #f5a623;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.btn-row {
+    margin-top: 20px;
+    margin-left: 180px;
+}
+
+button {
+    background: #efefef;
+    border: 1px solid #aaa;
+    padding: 12px 24px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4e4e4;
+}
+
+.error {
+    color: #d93025;
+    margin-top: 15px;
+    margin-left: 180px;
+}
+
+.success {
+    color: green;
+    margin-top: 15px;
+    margin-left: 180px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-row,
+    .error,
+    .success {
+        margin-left: 0;
+    }
+
+    .steps {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="steps">
+        <div class="step active">
+            Enter Vehicle Data
+            <span class="step-number">7</span>
+        </div>
+        <div class="step">Enter Insurant Data</div>
+        <div class="step">Enter Product Data</div>
+        <div class="step">Select Price Option</div>
+        <div class="step">Send Quote</div>
+    </div>
+
+    <div class="form-panel">
+
+        <form id="vehicleForm">
+
+            <div class="form-grid">
+
+                <label>Make</label>
+                <select id="make" required>
+                    <option value="">-- please select --</option>
+                    <option>Audi</option>
+                    <option>BMW</option>
+                    <option>Ford</option>
+                    <option>Honda</option>
+                    <option>Toyota</option>
+                </select>
+                <span class="required">*</span>
+
+                <label>Engine Performance [kW]</label>
+                <input type="number" id="engine" required>
+                <span class="required">*</span>
+
+                <label>Date of Manufacture</label>
+                <input type="date" id="manufacture" required>
+                <span class="required">*</span>
+
+                <label>Number of Seats</label>
+                <select id="seats" required>
+                    <option value="">-- please select --</option>
+                    <option>2</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>7</option>
+                </select>
+                <span class="required">*</span>
+
+                <label>Fuel Type</label>
+                <select id="fuel" required>
+                    <option value="">-- please select --</option>
+                    <option>Petrol</option>
+                    <option>Diesel</option>
+                    <option>Electric</option>
+                    <option>Hybrid</option>
+                </select>
+                <span class="required">*</span>
+
+                <label>List Price [$]</label>
+                <input type="number" id="price" required>
+                <span class="required">*</span>
+
+                <label>License Plate Number</label>
+                <input type="text" id="plate">
+                <span></span>
+
+                <label>Annual Mileage [mi]</label>
+                <input type="number" id="mileage" required>
+                <span class="required">*</span>
+
+            </div>
+
+            <div class="btn-row">
+                <button type="submit">Next »</button>
+            </div>
+
+            <div id="message"></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById('vehicleForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+        message.className = 'error';
+        message.innerText = 'Please complete all required fields.';
+        return;
+    }
+
+    message.className = 'success';
+    message.innerText = 'Vehicle data saved successfully. Proceeding to Insurant Data...';
+
+    const data = {
+        make: document.getElementById('make').value,
+        enginePerformance: document.getElementById('engine').value,
+        manufactureDate: document.getElementById('manufacture').value,
+        seats: document.getElementById('seats').value,
+        fuelType: document.getElementById('fuel').value,
+        listPrice: document.getElementById('price').value,
+        plateNumber: document.getElementById('plate').value,
+        annualMileage: document.getElementById('mileage').value
+    };
+
+    console.log('Vehicle Data:', data);
+});
+</script>
+
+</body>
+</html>
